@@ -217,12 +217,14 @@ def _collate(pad_id: int):
 
 
 def run_encoder(job: str, encoder: str, train_spec: dict[str, int], bench: bv.Benchmark, save_model: bool,
-                seed: int = SEED) -> None:
+                seed: int = SEED, loss_weighting: str = "inverse_frequency") -> None:
     import torch
     from torch import nn
     from torch.utils.data import DataLoader
     from transformers import AutoConfig, AutoModelForTokenClassification, AutoTokenizer
 
+    if loss_weighting not in ("inverse_frequency", "none"):
+        raise ValueError("loss_weighting must be inverse_frequency or none.")
     spec = ENCODERS[encoder]
     hp = ENCODER_HP
     seed_everything(seed)
@@ -238,7 +240,8 @@ def run_encoder(job: str, encoder: str, train_spec: dict[str, int], bench: bv.Be
     config = AutoConfig.from_pretrained(spec["model_id"], num_labels=len(LABELS), id2label=id2label, label2id=label2id)
     model = AutoModelForTokenClassification.from_pretrained(spec["model_id"], config=config, ignore_mismatched_sizes=True).to(dev)
     optimizer = torch.optim.AdamW(model.parameters(), lr=hp["learning_rate"])
-    loss_fn = nn.CrossEntropyLoss(weight=torch.tensor(class_weights(train)).to(dev), ignore_index=-100)
+    weights = class_weights(train) if loss_weighting == "inverse_frequency" else [1.0] * len(LABELS)
+    loss_fn = nn.CrossEntropyLoss(weight=torch.tensor(weights).to(dev), ignore_index=-100)
 
     def predict(docs):
         return bv.predict_words(model, tokenizer, docs, id2label, subtoken="first", max_length=hp["max_length"],
@@ -274,7 +277,8 @@ def run_encoder(job: str, encoder: str, train_spec: dict[str, int], bench: bv.Be
     meta = base_metadata(job, "encoder", train_spec, bench)
     meta["seed"] = seed
     meta.update({"encoder": encoder, "model_id": spec["model_id"], "hyperparameters": hp, "train_windows": len(features),
-                 "class_weights": dict(zip(LABELS, class_weights(train))), "history": history,
+                 "class_weights": dict(zip(LABELS, weights)), "loss_weighting": loss_weighting,
+                 "model_revision": getattr(model.config, "_commit_hash", None), "history": history,
                  "best_valid_macro_f1": best, "subtoken": "first", "windowing": "benchmark_v2 overlapping word windows"})
     finish(job_dir, bench, predict, meta)
 

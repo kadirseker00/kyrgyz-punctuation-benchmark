@@ -1,0 +1,31 @@
+{
+  "main_train": {
+    "truncated_prefix": 702,
+    "extra_source_only": 2491,
+    "identical": 2,
+    "multi": 5
+  },
+  "train": {
+    "truncated_prefix": 3021,
+    "extra_source_only": 11239,
+    "identical": 7,
+    "multi": 23,
+    "other": 1
+  },
+  "test": {
+    "truncated_prefix": 259,
+    "extra_source_only": 986,
+    "multi": 5
+  },
+  "validation": {
+    "truncated_prefix": 121,
+    "extra_source_only": 375,
+    "identical": 1,
+    "other": 1,
+    "multi": 2
+  },
+  "deduplicated_out": {
+    "truncated_prefix": 689,
+    "extra_source_only": 70
+  }
+}

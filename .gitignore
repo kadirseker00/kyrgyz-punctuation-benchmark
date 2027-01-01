@@ -7,3 +7,5 @@ data/processed/v2/
 experiments/
 models/
 .claude/
+data/processed/r6/*.jsonl
+data/processed/r6/*.metadata.json

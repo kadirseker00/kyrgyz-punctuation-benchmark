@@ -1,0 +1,76 @@
+{
+  "pool": 18045,
+  "kept": 272804,
+  "runs": {
+    "xlmr_news_unweighted": {
+      "seed": 42,
+      "documents": 3200,
+      "words": 825616,
+      "full": 0.8896046212830798,
+      "no_overlap": 0.8868373723266356
+    },
+    "xlmr_news_unweighted_1000": {
+      "seed": 42,
+      "documents": 1000,
+      "words": 312158,
+      "full": 0.8726819252847701,
+      "no_overlap": 0.8704450872814972
+    },
+    "xlmr_news_unweighted_1000_s43": {
+      "seed": 43,
+      "documents": 1000,
+      "words": 312158,
+      "full": 0.8710921802255597,
+      "no_overlap": 0.868246338249504
+    },
+    "xlmr_news_unweighted_1000_s44": {
+      "seed": 44,
+      "documents": 1000,
+      "words": 312158,
+      "full": 0.8714365605308495,
+      "no_overlap": 0.869303197548926
+    },
+    "xlmr_news_unweighted_250": {
+      "seed": 42,
+      "documents": 250,
+      "words": 70619,
+      "full": 0.31096086133510314,
+      "no_overlap": 0.3109573185857671
+    },
+    "xlmr_news_unweighted_2500": {
+      "seed": 42,
+      "documents": 2500,
+      "words": 646854,
+      "full": 0.8863356431042154,
+      "no_overlap": 0.8837019767722357
+    },
+    "xlmr_news_unweighted_250_s43": {
+      "seed": 43,
+      "documents": 250,
+      "words": 70619,
+      "full": 0.8381886601975893,
+      "no_overlap": 0.8352565865396085
+    },
+    "xlmr_news_unweighted_250_s44": {
+      "seed": 44,
+      "documents": 250,
+      "words": 70619,
+      "full": 0.8468085890046998,
+      "no_overlap": 0.8443549411735911
+    },
+    "xlmr_news_unweighted_s43": {
+      "seed": 43,
+      "documents": 3200,
+      "words": 825616,
+      "full": 0.8896808473908862,
+      "no_overlap": 0.8874080684698669
+    },
+    "xlmr_news_unweighted_s44": {
+      "seed": 44,
+      "documents": 3200,
+      "words": 825616,
+      "full": 0.888183681863013,
+      "no_overlap": 0.8856762758607258
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "kyrgyznews": {
+    "contexts": {
+      "other": 21950,
+      "final": 1030,
+      "before_lowercase": 323,
+      "numeric_no_space": 58,
+      "capital_initial_before_capital": 165
+    },
+    "aligned_periods": 23526
+  },
+  "wikipedia_ky": {
+    "contexts": {
+      "other": 40677,
+      "before_lowercase": 4133,
+      "capital_initial_before_capital": 5652,
+      "numeric_no_space": 419,
+      "final": 53
+    },
+    "aligned_periods": 50934
+  }
+}

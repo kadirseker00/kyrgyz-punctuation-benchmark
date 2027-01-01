@@ -45,8 +45,12 @@ model-index:
 
 # KG-Punct-XLMR-Wiki
 
+> **Dataset correction · version 2.0**
+>
+> This checkpoint was trained on Wikipedia only. The Wikipedia pool and split are unchanged. The news transfer scores below use the original news test, which was replaced after a CSV import error. Do not cite those scores as results on the corrected news test. The weights are unchanged. See the [corrected dataset and release notes](https://github.com/kadirseker00/kyrgyz-punctuation-benchmark/releases/tag/v2.0).
+
 KG-Punct-XLMR-Wiki is `xlm-roberta-base` fully fine-tuned for **Kyrgyz automatic punctuation restoration** (APR)
-on 3,200 Kyrgyz Wikipedia training documents. It is one of the checkpoints evaluated in *Automatic Punctuation Restoration for Kyrgyz: A Two-Source Benchmark and Evaluation Study*. It is a standard XLM-R
+on 3,200 Kyrgyz Wikipedia training documents. It was evaluated in the original version of *Automatic Punctuation Restoration for Kyrgyz: A Two-Source Benchmark and Evaluation Study*. It is a standard XLM-R
 token-classification fine-tune — not a new architecture; the paper's contribution is the benchmark and
 the controlled evaluation.
 
@@ -81,7 +85,7 @@ Input is lowercased and any existing punctuation is discarded; output is lowerca
 restored). Each word is labelled from the logits of its first sub-token, in the window whose centre is
 closest to it (126 sub-tokens per window).
 
-## Evaluation
+## Evaluation on version 1.0
 
 Canonical v2 benchmark: document-level splits after near-duplicate grouping, shared test sets for all models,
 seed 42. Scores in %; macro averages over `S`/`C`/`P`.

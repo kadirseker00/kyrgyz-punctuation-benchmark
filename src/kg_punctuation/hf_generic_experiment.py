@@ -25,13 +25,42 @@ from sklearn.metrics import (
 from sklearn.model_selection import train_test_split
 import torch
 from torch import nn
-from torch.utils.data import DataLoader, Dataset
+from torch.utils.data import DataLoader, Dataset, WeightedRandomSampler
 from transformers import AutoConfig, AutoModelForTokenClassification, AutoTokenizer
 
 from kg_punctuation.data.labeling import resolve_label_set
 
 
 IGNORE_INDEX = -100
+LOSS_CHOICES = ("inverse_frequency", "none", "focal")
+SAMPLER_CHOICES = ("shuffle", "rare_oversample")
+
+
+class FocalLoss(nn.Module):
+    """Multi-class focal loss (Lin et al., 2017) without class weights; mean over supervised tokens."""
+
+    def __init__(self, gamma: float = 2.0, ignore_index: int = IGNORE_INDEX):
+        super().__init__()
+        if gamma < 0:
+            raise ValueError("gamma must be nonnegative.")
+        self.gamma = gamma
+        self.ignore_index = ignore_index
+
+    def forward(self, logits: torch.Tensor, target: torch.Tensor) -> torch.Tensor:
+        mask = target != self.ignore_index
+        if not mask.any():
+            return logits.sum() * 0.0
+        log_probs = torch.log_softmax(logits[mask].float(), dim=-1)
+        log_pt = log_probs.gather(1, target[mask].unsqueeze(1)).squeeze(1)
+        return (-(1.0 - log_pt.exp()).pow(self.gamma) * log_pt).mean()
+
+
+def rare_window_weights(dataset: Dataset, rare_ids: Iterable[int], factor: float) -> list[float]:
+    """Sampling weight per training window: ``factor`` if it supervises any rare label, else 1."""
+    if factor < 1:
+        raise ValueError("oversample factor must be >= 1.")
+    rare = torch.tensor(sorted(set(rare_ids)), dtype=torch.long)
+    return [factor if torch.isin(feature["labels"], rare).any() else 1.0 for feature in dataset.features]
 
 
 class TokenClassificationDataset(Dataset):
@@ -121,11 +150,17 @@ def run_hf_experiment(
     train_documents: int | None = None,
     loss_weighting: str = "inverse_frequency",
     revision: str | None = None,
+    focal_gamma: float = 2.0,
+    sampler: str = "shuffle",
+    oversample_factor: float = 5.0,
+    oversample_labels: tuple[str, ...] = ("Q", "E"),
 ) -> dict[str, Any]:
     if epochs < 1 or batch_size < 1 or learning_rate <= 0:
         raise ValueError("Epochs, batch size and learning rate must be positive.")
-    if loss_weighting not in ("inverse_frequency", "none"):
-        raise ValueError("loss_weighting must be inverse_frequency or none.")
+    if loss_weighting not in LOSS_CHOICES:
+        raise ValueError(f"loss_weighting must be one of {LOSS_CHOICES}.")
+    if sampler not in SAMPLER_CHOICES:
+        raise ValueError(f"sampler must be one of {SAMPLER_CHOICES}.")
     benchmark = None
     manifest_hash = None
     if manifest_path is not None:
@@ -183,7 +218,21 @@ def run_hf_experiment(
     )
     valid_dataset = TokenClassificationDataset(valid_docs, tokenizer, max_length, label_to_id) if benchmark is None else None
     test_dataset = TokenClassificationDataset(test_docs, tokenizer, max_length, label_to_id) if benchmark is None else None
-    train_loader = DataLoader(train_dataset, batch_size=batch_size, shuffle=True)
+    sampling = None
+    if sampler == "rare_oversample":
+        missing = [label for label in oversample_labels if label not in label_to_id]
+        if missing:
+            raise ValueError(f"Oversample labels {missing} are not in the label view.")
+        window_weights = rare_window_weights(
+            train_dataset, [label_to_id[label] for label in oversample_labels], oversample_factor)
+        train_loader = DataLoader(train_dataset, batch_size=batch_size, sampler=WeightedRandomSampler(
+            window_weights, num_samples=len(train_dataset), replacement=True,
+            generator=torch.Generator().manual_seed(seed)))
+        sampling = {"rare_windows": sum(weight > 1 for weight in window_weights),
+                    "windows": len(window_weights), "factor": oversample_factor,
+                    "labels": list(oversample_labels)}
+    else:
+        train_loader = DataLoader(train_dataset, batch_size=batch_size, shuffle=True)
     print(f"AUDIT DATA {run_id} train_documents={len(train_docs)} windows={len(train_dataset)} steps={len(train_loader)}", flush=True)
     valid_loader = DataLoader(valid_dataset, batch_size=batch_size) if valid_dataset is not None else None
     test_loader = DataLoader(test_dataset, batch_size=batch_size) if test_dataset is not None else None
@@ -206,7 +255,8 @@ def run_hf_experiment(
     optimizer = torch.optim.AdamW(model.parameters(), lr=learning_rate)
     class_weights = (compute_class_weights(train_docs, labels) if loss_weighting == "inverse_frequency"
                      else torch.ones(len(labels), dtype=torch.float32)).to(device)
-    loss_fn = nn.CrossEntropyLoss(weight=class_weights, ignore_index=IGNORE_INDEX)
+    loss_fn = (FocalLoss(gamma=focal_gamma) if loss_weighting == "focal"
+               else nn.CrossEntropyLoss(weight=class_weights, ignore_index=IGNORE_INDEX))
 
     history = []
     best_macro_f1 = -1.0
@@ -290,6 +340,9 @@ def run_hf_experiment(
             "optimizer": "AdamW", "weight_decay": optimizer.defaults["weight_decay"],
             "scheduler": None,
             "loss_weighting": loss_weighting,
+            **({"focal_gamma": focal_gamma} if loss_weighting == "focal" else {}),
+            "sampler": sampler,
+            **({"oversampling": sampling} if sampling is not None else {}),
             "class_weights": {
                 label: round(float(class_weights[index].cpu()), 6)
                 for index, label in enumerate(labels)
@@ -326,7 +379,7 @@ def run_hf_experiment(
         if hashlib.sha256(Path(manifest_path).read_bytes()).hexdigest() != manifest_hash:
             raise ValueError("Canonical manifest changed during training.")
         metadata["benchmark"] = {
-            "version": "v2", "manifest_path": str(manifest_path),
+            "version": benchmark.manifest.get("version", "v2"), "manifest_path": str(manifest_path),
             "manifest_sha256": manifest_hash,
             "source": source, "label_view": label_set,
             "source_sha256": benchmark.manifest["sources"][source]["sha256"],
@@ -537,6 +590,8 @@ def save_outputs(
 ) -> None:
     model.save_pretrained(models_dir / "hf_model")
     tokenizer.save_pretrained(models_dir / "hf_model")
+    # Weights now live in hf_model/; drop the identical training-time checkpoint.
+    (models_dir / "best_model.pt").unlink(missing_ok=True)
     with (tables_dir / "epoch_history.csv").open("w", encoding="utf-8", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=list(history[0].keys()))
         writer.writeheader()

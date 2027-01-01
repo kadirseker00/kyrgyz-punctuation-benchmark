@@ -1,0 +1,65 @@
+{
+  "sha256": "a4d56330f23a4b9a2cecc7c2741714ec2cf34cb429f3d8d8fa1b0dee920ac322",
+  "split_documents": {
+    "test": 1250,
+    "validation": 500,
+    "train": 18045
+  },
+  "split_words": {
+    "test": 303944,
+    "validation": 115622,
+    "train": 4282724
+  },
+  "residual_sentence_overlap": {
+    "test_vs_main_train": {
+      "sentences": 22000,
+      "sentences_seen_in_train": 838,
+      "sentences_seen_pct": 3.809,
+      "words": 303944,
+      "words_in_seen_sentences_pct": 3.411
+    },
+    "test_vs_full_train_pool": {
+      "sentences": 22000,
+      "sentences_seen_in_train": 2434,
+      "sentences_seen_pct": 11.064,
+      "words": 303944,
+      "words_in_seen_sentences_pct": 10.245
+    },
+    "validation_vs_main_train": {
+      "sentences": 8109,
+      "sentences_seen_in_train": 343,
+      "sentences_seen_pct": 4.23,
+      "words": 115622,
+      "words_in_seen_sentences_pct": 3.371
+    }
+  },
+  "raw_sha256": "8cfef5b387084921a9609081714138084dfddc187e1a0a5468ad85e8c2bac828",
+  "dropped_exact": 205,
+  "outlets": {
+    "pool": {
+      "Sputnik_kg": 8689,
+      "Kloop_kg": 6000,
+      "24_kg": 5311
+    },
+    "test": {
+      "Sputnik_kg": 520,
+      "Kloop_kg": 395,
+      "24_kg": 335
+    },
+    "validation": {
+      "24_kg": 124,
+      "Sputnik_kg": 245,
+      "Kloop_kg": 131
+    },
+    "train": {
+      "Kloop_kg": 5474,
+      "Sputnik_kg": 7722,
+      "24_kg": 4849
+    },
+    "main": {
+      "Kloop_kg": 948,
+      "Sputnik_kg": 1406,
+      "24_kg": 846
+    }
+  }
+}

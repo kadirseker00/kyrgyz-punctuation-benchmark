@@ -1,0 +1,668 @@
+{
+  "cnn_small_news": {
+    "best_valid_macro_f1": 0.7021300277929834,
+    "family": "cnn",
+    "hyperparameters": {
+      "batch_size": 64,
+      "dropout": 0.25,
+      "embedding_dim": 192,
+      "epochs": 20,
+      "hidden_dim": 192,
+      "kernel_size": 3,
+      "learning_rate": 0.0008,
+      "num_layers": 2,
+      "sequence_length": 128,
+      "vocab_size": 50000
+    },
+    "label_view": "core",
+    "seed": 42,
+    "train_documents": {
+      "kyrgyznews": 3200
+    }
+  },
+  "cnn_small_wiki": {
+    "best_valid_macro_f1": 0.6915911301232023,
+    "family": "cnn",
+    "hyperparameters": {
+      "batch_size": 64,
+      "dropout": 0.25,
+      "embedding_dim": 192,
+      "epochs": 20,
+      "hidden_dim": 192,
+      "kernel_size": 3,
+      "learning_rate": 0.0008,
+      "num_layers": 2,
+      "sequence_length": 128,
+      "vocab_size": 50000
+    },
+    "label_view": "core",
+    "seed": 42,
+    "train_documents": {
+      "wikipedia_ky": 3200
+    }
+  },
+  "external": {
+    "model": "Zarinaaa/kyrgyzbert-kyrgyz-punctuation",
+    "revision": "b565c1c2a810b573a429274fa67061435f219259"
+  },
+  "kyrgyzbert2_news_unweighted": {
+    "best_valid_macro_f1": 0.8514689898085336,
+    "class_weights": {
+      "C": 1.0,
+      "P": 1.0,
+      "S": 1.0
+    },
+    "encoder": "kyrgyzbert2",
+    "family": "encoder",
+    "hyperparameters": {
+      "batch_size": 8,
+      "epochs": 3,
+      "learning_rate": 3e-05,
+      "max_length": 128
+    },
+    "label_view": "core",
+    "loss_weighting": "none",
+    "model_id": "metinovadilet/KyrgyzBert2",
+    "model_revision": "a3b64b7ea1a373aa1df2201b11533c0e01d93462",
+    "seed": 42,
+    "subtoken": "first",
+    "train_documents": {
+      "kyrgyznews": 3200
+    },
+    "train_windows": 25548
+  },
+  "kyrgyzbert2_wiki_unweighted": {
+    "best_valid_macro_f1": 0.8412470537521605,
+    "class_weights": {
+      "C": 1.0,
+      "P": 1.0,
+      "S": 1.0
+    },
+    "encoder": "kyrgyzbert2",
+    "family": "encoder",
+    "hyperparameters": {
+      "batch_size": 8,
+      "epochs": 3,
+      "learning_rate": 3e-05,
+      "max_length": 128
+    },
+    "label_view": "core",
+    "loss_weighting": "none",
+    "model_id": "metinovadilet/KyrgyzBert2",
+    "model_revision": "a3b64b7ea1a373aa1df2201b11533c0e01d93462",
+    "seed": 42,
+    "subtoken": "first",
+    "train_documents": {
+      "wikipedia_ky": 3200
+    },
+    "train_windows": 36200
+  },
+  "kyrgyzbert_news_unweighted": {
+    "best_valid_macro_f1": 0.8255221192450888,
+    "class_weights": {
+      "C": 1.0,
+      "P": 1.0,
+      "S": 1.0
+    },
+    "encoder": "kyrgyzbert",
+    "family": "encoder",
+    "hyperparameters": {
+      "batch_size": 8,
+      "epochs": 3,
+      "learning_rate": 3e-05,
+      "max_length": 128
+    },
+    "label_view": "core",
+    "loss_weighting": "none",
+    "model_id": "metinovadilet/KyrgyzBert",
+    "model_revision": "f696cf650af01486e905dd2308d32163ce5ed1e6",
+    "seed": 42,
+    "subtoken": "first",
+    "train_documents": {
+      "kyrgyznews": 3200
+    },
+    "train_windows": 19285
+  },
+  "kyrgyzbert_wiki_unweighted": {
+    "best_valid_macro_f1": 0.8104607654317667,
+    "class_weights": {
+      "C": 1.0,
+      "P": 1.0,
+      "S": 1.0
+    },
+    "encoder": "kyrgyzbert",
+    "family": "encoder",
+    "hyperparameters": {
+      "batch_size": 8,
+      "epochs": 3,
+      "learning_rate": 3e-05,
+      "max_length": 128
+    },
+    "label_view": "core",
+    "loss_weighting": "none",
+    "model_id": "metinovadilet/KyrgyzBert",
+    "model_revision": "f696cf650af01486e905dd2308d32163ce5ed1e6",
+    "seed": 42,
+    "subtoken": "first",
+    "train_documents": {
+      "wikipedia_ky": 3200
+    },
+    "train_windows": 26786
+  },
+  "sgd_log_balanced_news": {
+    "family": "classical",
+    "features": "kg_punctuation.experiment.token_features, FeatureHasher 2**18",
+    "label_view": "core",
+    "model": "sgd_log_balanced",
+    "seed": 42,
+    "train_documents": {
+      "kyrgyznews": 3200
+    },
+    "train_words": 825616
+  },
+  "sgd_log_balanced_wiki": {
+    "family": "classical",
+    "features": "kg_punctuation.experiment.token_features, FeatureHasher 2**18",
+    "label_view": "core",
+    "model": "sgd_log_balanced",
+    "seed": 42,
+    "train_documents": {
+      "wikipedia_ky": 3200
+    },
+    "train_words": 1132093
+  },
+  "wiki_transfer": {
+    "model": "xlmr_wiki_unweighted",
+    "target": "kyrgyznews"
+  },
+  "xlmr_mixed_matched_unweighted": {
+    "best_valid_macro_f1": 0.8800296585247525,
+    "class_weights": {
+      "C": 1.0,
+      "P": 1.0,
+      "S": 1.0
+    },
+    "encoder": "xlmr",
+    "family": "encoder",
+    "hyperparameters": {
+      "batch_size": 8,
+      "epochs": 3,
+      "learning_rate": 3e-05,
+      "max_length": 128
+    },
+    "label_view": "core",
+    "loss_weighting": "none",
+    "model_id": "xlm-roberta-base",
+    "model_revision": "e73636d4f797dec63c3081bb6ed5c7b0bb3f2089",
+    "seed": 42,
+    "subtoken": "first",
+    "train_documents": {
+      "kyrgyznews": 1600,
+      "wikipedia_ky": 1600
+    },
+    "train_windows": 26642
+  },
+  "xlmr_mixed_unweighted": {
+    "best_valid_macro_f1": 0.8875069513079645,
+    "class_weights": {
+      "C": 1.0,
+      "P": 1.0,
+      "S": 1.0
+    },
+    "encoder": "xlmr",
+    "family": "encoder",
+    "hyperparameters": {
+      "batch_size": 8,
+      "epochs": 3,
+      "learning_rate": 3e-05,
+      "max_length": 128
+    },
+    "label_view": "core",
+    "loss_weighting": "none",
+    "model_id": "xlm-roberta-base",
+    "model_revision": "e73636d4f797dec63c3081bb6ed5c7b0bb3f2089",
+    "seed": 42,
+    "subtoken": "first",
+    "train_documents": {
+      "kyrgyznews": 3200,
+      "wikipedia_ky": 3200
+    },
+    "train_windows": 53516
+  },
+  "xlmr_news": {
+    "best_valid_macro_f1": 0.8614034688215227,
+    "class_weights": {
+      "C": 6.06874246567287,
+      "P": 4.283218161821162,
+      "S": 0.3843564017191422
+    },
+    "encoder": "xlmr",
+    "family": "encoder",
+    "hyperparameters": {
+      "batch_size": 8,
+      "epochs": 3,
+      "learning_rate": 3e-05,
+      "max_length": 128
+    },
+    "label_view": "core",
+    "loss_weighting": "inverse_frequency",
+    "model_id": "xlm-roberta-base",
+    "model_revision": "e73636d4f797dec63c3081bb6ed5c7b0bb3f2089",
+    "seed": 42,
+    "subtoken": "first",
+    "train_documents": {
+      "kyrgyznews": 3200
+    },
+    "train_windows": 21785
+  },
+  "xlmr_news_unweighted": {
+    "best_valid_macro_f1": 0.8980057279396306,
+    "class_weights": {
+      "C": 1.0,
+      "P": 1.0,
+      "S": 1.0
+    },
+    "encoder": "xlmr",
+    "family": "encoder",
+    "hyperparameters": {
+      "batch_size": 8,
+      "epochs": 3,
+      "learning_rate": 3e-05,
+      "max_length": 128
+    },
+    "label_view": "core",
+    "loss_weighting": "none",
+    "model_id": "xlm-roberta-base",
+    "model_revision": "e73636d4f797dec63c3081bb6ed5c7b0bb3f2089",
+    "seed": 42,
+    "subtoken": "first",
+    "train_documents": {
+      "kyrgyznews": 3200
+    },
+    "train_windows": 21785
+  },
+  "xlmr_news_unweighted_1000": {
+    "best_valid_macro_f1": 0.879300477592698,
+    "class_weights": {
+      "C": 1.0,
+      "P": 1.0,
+      "S": 1.0
+    },
+    "encoder": "xlmr",
+    "family": "encoder",
+    "hyperparameters": {
+      "batch_size": 8,
+      "epochs": 3,
+      "learning_rate": 3e-05,
+      "max_length": 128
+    },
+    "label_view": "core",
+    "loss_weighting": "none",
+    "model_id": "xlm-roberta-base",
+    "model_revision": "e73636d4f797dec63c3081bb6ed5c7b0bb3f2089",
+    "seed": 42,
+    "subtoken": "first",
+    "train_documents": {
+      "kyrgyznews": 1000
+    },
+    "train_windows": 8332
+  },
+  "xlmr_news_unweighted_1000_s43": {
+    "best_valid_macro_f1": 0.8770669531133691,
+    "class_weights": {
+      "C": 1.0,
+      "P": 1.0,
+      "S": 1.0
+    },
+    "encoder": "xlmr",
+    "family": "encoder",
+    "hyperparameters": {
+      "batch_size": 8,
+      "epochs": 3,
+      "learning_rate": 3e-05,
+      "max_length": 128
+    },
+    "label_view": "core",
+    "loss_weighting": "none",
+    "model_id": "xlm-roberta-base",
+    "model_revision": "e73636d4f797dec63c3081bb6ed5c7b0bb3f2089",
+    "seed": 43,
+    "subtoken": "first",
+    "train_documents": {
+      "kyrgyznews": 1000
+    },
+    "train_windows": 8332
+  },
+  "xlmr_news_unweighted_1000_s44": {
+    "best_valid_macro_f1": 0.8775047705567367,
+    "class_weights": {
+      "C": 1.0,
+      "P": 1.0,
+      "S": 1.0
+    },
+    "encoder": "xlmr",
+    "family": "encoder",
+    "hyperparameters": {
+      "batch_size": 8,
+      "epochs": 3,
+      "learning_rate": 3e-05,
+      "max_length": 128
+    },
+    "label_view": "core",
+    "loss_weighting": "none",
+    "model_id": "xlm-roberta-base",
+    "model_revision": "e73636d4f797dec63c3081bb6ed5c7b0bb3f2089",
+    "seed": 44,
+    "subtoken": "first",
+    "train_documents": {
+      "kyrgyznews": 1000
+    },
+    "train_windows": 8332
+  },
+  "xlmr_news_unweighted_250": {
+    "best_valid_macro_f1": 0.31229604670770766,
+    "class_weights": {
+      "C": 1.0,
+      "P": 1.0,
+      "S": 1.0
+    },
+    "encoder": "xlmr",
+    "family": "encoder",
+    "hyperparameters": {
+      "batch_size": 8,
+      "epochs": 3,
+      "learning_rate": 3e-05,
+      "max_length": 128
+    },
+    "label_view": "core",
+    "loss_weighting": "none",
+    "model_id": "xlm-roberta-base",
+    "model_revision": "e73636d4f797dec63c3081bb6ed5c7b0bb3f2089",
+    "seed": 42,
+    "subtoken": "first",
+    "train_documents": {
+      "kyrgyznews": 250
+    },
+    "train_windows": 1892
+  },
+  "xlmr_news_unweighted_2500": {
+    "best_valid_macro_f1": 0.8933502590153358,
+    "class_weights": {
+      "C": 1.0,
+      "P": 1.0,
+      "S": 1.0
+    },
+    "encoder": "xlmr",
+    "family": "encoder",
+    "hyperparameters": {
+      "batch_size": 8,
+      "epochs": 3,
+      "learning_rate": 3e-05,
+      "max_length": 128
+    },
+    "label_view": "core",
+    "loss_weighting": "none",
+    "model_id": "xlm-roberta-base",
+    "model_revision": "e73636d4f797dec63c3081bb6ed5c7b0bb3f2089",
+    "seed": 42,
+    "subtoken": "first",
+    "train_documents": {
+      "kyrgyznews": 2500
+    },
+    "train_windows": 17056
+  },
+  "xlmr_news_unweighted_250_s43": {
+    "best_valid_macro_f1": 0.8426050094868808,
+    "class_weights": {
+      "C": 1.0,
+      "P": 1.0,
+      "S": 1.0
+    },
+    "encoder": "xlmr",
+    "family": "encoder",
+    "hyperparameters": {
+      "batch_size": 8,
+      "epochs": 3,
+      "learning_rate": 3e-05,
+      "max_length": 128
+    },
+    "label_view": "core",
+    "loss_weighting": "none",
+    "model_id": "xlm-roberta-base",
+    "model_revision": "e73636d4f797dec63c3081bb6ed5c7b0bb3f2089",
+    "seed": 43,
+    "subtoken": "first",
+    "train_documents": {
+      "kyrgyznews": 250
+    },
+    "train_windows": 1892
+  },
+  "xlmr_news_unweighted_250_s44": {
+    "best_valid_macro_f1": 0.8479835619940695,
+    "class_weights": {
+      "C": 1.0,
+      "P": 1.0,
+      "S": 1.0
+    },
+    "encoder": "xlmr",
+    "family": "encoder",
+    "hyperparameters": {
+      "batch_size": 8,
+      "epochs": 3,
+      "learning_rate": 3e-05,
+      "max_length": 128
+    },
+    "label_view": "core",
+    "loss_weighting": "none",
+    "model_id": "xlm-roberta-base",
+    "model_revision": "e73636d4f797dec63c3081bb6ed5c7b0bb3f2089",
+    "seed": 44,
+    "subtoken": "first",
+    "train_documents": {
+      "kyrgyznews": 250
+    },
+    "train_windows": 1892
+  },
+  "xlmr_news_unweighted_s43": {
+    "best_valid_macro_f1": 0.8952345160719305,
+    "class_weights": {
+      "C": 1.0,
+      "P": 1.0,
+      "S": 1.0
+    },
+    "encoder": "xlmr",
+    "family": "encoder",
+    "hyperparameters": {
+      "batch_size": 8,
+      "epochs": 3,
+      "learning_rate": 3e-05,
+      "max_length": 128
+    },
+    "label_view": "core",
+    "loss_weighting": "none",
+    "model_id": "xlm-roberta-base",
+    "model_revision": "e73636d4f797dec63c3081bb6ed5c7b0bb3f2089",
+    "seed": 43,
+    "subtoken": "first",
+    "train_documents": {
+      "kyrgyznews": 3200
+    },
+    "train_windows": 21785
+  },
+  "xlmr_news_unweighted_s44": {
+    "best_valid_macro_f1": 0.8973145808380997,
+    "class_weights": {
+      "C": 1.0,
+      "P": 1.0,
+      "S": 1.0
+    },
+    "encoder": "xlmr",
+    "family": "encoder",
+    "hyperparameters": {
+      "batch_size": 8,
+      "epochs": 3,
+      "learning_rate": 3e-05,
+      "max_length": 128
+    },
+    "label_view": "core",
+    "loss_weighting": "none",
+    "model_id": "xlm-roberta-base",
+    "model_revision": "e73636d4f797dec63c3081bb6ed5c7b0bb3f2089",
+    "seed": 44,
+    "subtoken": "first",
+    "train_documents": {
+      "kyrgyznews": 3200
+    },
+    "train_windows": 21785
+  },
+  "xlmr_wiki": {
+    "best_valid_macro_f1": 0.836367362783201,
+    "class_weights": {
+      "C": 3.989431693642454,
+      "P": 2.740740471746304,
+      "S": 0.419379909574005
+    },
+    "encoder": "xlmr",
+    "family": "encoder",
+    "hyperparameters": {
+      "batch_size": 8,
+      "epochs": 3,
+      "learning_rate": 3e-05,
+      "max_length": 128
+    },
+    "label_view": "core",
+    "model_id": "xlm-roberta-base",
+    "seed": 42,
+    "subtoken": "first",
+    "train_documents": {
+      "wikipedia_ky": 3200
+    },
+    "train_windows": 31731
+  },
+  "xlmr_wiki_s43": {
+    "best_valid_macro_f1": 0.8380773589863487,
+    "class_weights": {
+      "C": 3.989431693642454,
+      "P": 2.740740471746304,
+      "S": 0.419379909574005
+    },
+    "encoder": "xlmr",
+    "family": "encoder",
+    "hyperparameters": {
+      "batch_size": 8,
+      "epochs": 3,
+      "learning_rate": 3e-05,
+      "max_length": 128
+    },
+    "label_view": "core",
+    "model_id": "xlm-roberta-base",
+    "seed": 43,
+    "subtoken": "first",
+    "train_documents": {
+      "wikipedia_ky": 3200
+    },
+    "train_windows": 31731
+  },
+  "xlmr_wiki_s44": {
+    "best_valid_macro_f1": 0.8386752504853151,
+    "class_weights": {
+      "C": 3.989431693642454,
+      "P": 2.740740471746304,
+      "S": 0.419379909574005
+    },
+    "encoder": "xlmr",
+    "family": "encoder",
+    "hyperparameters": {
+      "batch_size": 8,
+      "epochs": 3,
+      "learning_rate": 3e-05,
+      "max_length": 128
+    },
+    "label_view": "core",
+    "model_id": "xlm-roberta-base",
+    "seed": 44,
+    "subtoken": "first",
+    "train_documents": {
+      "wikipedia_ky": 3200
+    },
+    "train_windows": 31731
+  },
+  "xlmr_wiki_unweighted": {
+    "best_valid_macro_f1": 0.880162908911668,
+    "class_weights": {
+      "C": 1.0,
+      "P": 1.0,
+      "S": 1.0
+    },
+    "encoder": "xlmr",
+    "family": "encoder",
+    "hyperparameters": {
+      "batch_size": 8,
+      "epochs": 3,
+      "learning_rate": 3e-05,
+      "max_length": 128
+    },
+    "label_view": "core",
+    "loss_weighting": "none",
+    "model_id": "xlm-roberta-base",
+    "model_revision": "e73636d4f797dec63c3081bb6ed5c7b0bb3f2089",
+    "seed": 42,
+    "subtoken": "first",
+    "train_documents": {
+      "wikipedia_ky": 3200
+    },
+    "train_windows": 31731
+  },
+  "xlmr_wiki_unweighted_s43": {
+    "best_valid_macro_f1": 0.8798911116457852,
+    "class_weights": {
+      "C": 1.0,
+      "P": 1.0,
+      "S": 1.0
+    },
+    "encoder": "xlmr",
+    "family": "encoder",
+    "hyperparameters": {
+      "batch_size": 8,
+      "epochs": 3,
+      "learning_rate": 3e-05,
+      "max_length": 128
+    },
+    "label_view": "core",
+    "loss_weighting": "none",
+    "model_id": "xlm-roberta-base",
+    "model_revision": "e73636d4f797dec63c3081bb6ed5c7b0bb3f2089",
+    "seed": 43,
+    "subtoken": "first",
+    "train_documents": {
+      "wikipedia_ky": 3200
+    },
+    "train_windows": 31731
+  },
+  "xlmr_wiki_unweighted_s44": {
+    "best_valid_macro_f1": 0.8783424955764231,
+    "class_weights": {
+      "C": 1.0,
+      "P": 1.0,
+      "S": 1.0
+    },
+    "encoder": "xlmr",
+    "family": "encoder",
+    "hyperparameters": {
+      "batch_size": 8,
+      "epochs": 3,
+      "learning_rate": 3e-05,
+      "max_length": 128
+    },
+    "label_view": "core",
+    "loss_weighting": "none",
+    "model_id": "xlm-roberta-base",
+    "model_revision": "e73636d4f797dec63c3081bb6ed5c7b0bb3f2089",
+    "seed": 44,
+    "subtoken": "first",
+    "train_documents": {
+      "wikipedia_ky": 3200
+    },
+    "train_windows": 31731
+  }
+}

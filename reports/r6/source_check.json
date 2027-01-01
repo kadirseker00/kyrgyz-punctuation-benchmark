@@ -1,0 +1,24 @@
+{
+  "kyrgyznews": {
+    "verified_documents": 20000,
+    "extended_P_contexts": {
+      "other": 21815,
+      "document_final": 1030,
+      "two_letters": 261,
+      "one_letter": 298,
+      "digit_dot_digit_no_space": 58,
+      "other_numeric_pair": 64
+    }
+  },
+  "wikipedia_ky": {
+    "verified_documents": 5000,
+    "extended_P_contexts": {
+      "other": 33607,
+      "one_letter": 14014,
+      "two_letters": 904,
+      "digit_dot_digit_no_space": 419,
+      "other_numeric_pair": 1937,
+      "document_final": 53
+    }
+  }
+}

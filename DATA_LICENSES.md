@@ -1,5 +1,7 @@
 # Data and model licenses
 
+For the corrected release, see [version 2.0 component licenses](dataset-v2/DATA_LICENSES.md). The following inventory covers version 1.0.
+
 The MIT license in `LICENSE` covers the source code only (`src/`, `tests/`, `scripts/`, `model_cards/*.py`,
 `paper/R3/reproducibility/verify_snapshot.py`). Data, derived data and model weights keep their own terms:
 

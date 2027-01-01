@@ -117,24 +117,19 @@ def _iter_kyrgyznews(path: Path):
     if not path.exists():
         raise FileNotFoundError(path)
 
-    with path.open("r", encoding="utf-8", errors="replace", newline="") as handle:
-        sample = handle.read(8192)
-        handle.seek(0)
-        dialect = csv.Sniffer().sniff(sample)
-        reader = csv.DictReader(handle, dialect=dialect)
-        fieldnames = reader.fieldnames or []
+    # The published corpus is comma-delimited. A dialect inferred from a
+    # short sample of prose can mistake spaces inside the article for fields.
+    with path.open(encoding="utf-8-sig", newline="") as handle:
+        reader = csv.DictReader(handle, delimiter=",", doublequote=True, strict=True)
+        if reader.fieldnames != ["text", "source"]:
+            raise ValueError(f"Expected Kyrgyz News columns text,source in {path}, got {reader.fieldnames}")
         for index, row in enumerate(reader):
-            text = _first_nonempty(row, ["text", "content", "article", "news", "body", "description"])
-            if not text:
-                text = _longest_text_field(row)
-            title = _first_nonempty(row, ["title", "headline", "name"])
-            source = _first_nonempty(row, ["source", "url", "link"])
+            if None in row or row["source"] is None or not row["source"].strip():
+                raise ValueError(f"Malformed Kyrgyz News record ending on line {reader.line_num}")
             yield {
-                "document_id": str(row.get("id") or row.get("ID") or f"kyrgyznews_{index:06d}"),
-                "title": title,
-                "source": source,
-                "text": _clean_plain_text(text),
-                "fieldnames": fieldnames,
+                "document_id": f"kyrgyznews_{index:06d}",
+                "source": row["source"].strip(),
+                "text": _clean_plain_text(row["text"]),
             }
 
 
@@ -162,20 +157,6 @@ def _iter_wikipedia(path: Path):
                     "source": "kywiki",
                     "text": _clean_wiki_text(text),
                 }
-
-
-def _first_nonempty(row: dict[str, str], names: list[str]) -> str:
-    lower_map = {key.lower(): value for key, value in row.items() if key}
-    for name in names:
-        value = lower_map.get(name.lower())
-        if value and value.strip():
-            return value.strip()
-    return ""
-
-
-def _longest_text_field(row: dict[str, str]) -> str:
-    values = [value.strip() for value in row.values() if isinstance(value, str) and value.strip()]
-    return max(values, key=len, default="")
 
 
 def _clean_plain_text(text: str) -> str:

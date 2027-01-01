@@ -1,16 +1,22 @@
 # Kyrgyz Automatic Punctuation Restoration Benchmark
 
-Code, canonical split, evaluation protocol and result reports for
+## Version 2.0 · corrected news data
 
-> Abdulkadir Şeker. *Automatic Punctuation Restoration for Kyrgyz: A Two-Source Benchmark and Evaluation Study*. ACM Transactions on Asian and Low-Resource Language Information Processing
-> (under review).
+**Use [Kyrgyz_APR_2.0.zip](https://github.com/kadirseker00/kyrgyz-punctuation-benchmark/releases/download/v2.0/Kyrgyz_APR_2.0.zip) for new experiments.** The ZIP includes both processed text pools, ordered partitions, predictions, source attribution and verification tools. The automatically generated GitHub source archives omit the text pools.
 
-The benchmark turns punctuated Kyrgyz text from two written sources (Kyrgyz Wikipedia and a Kyrgyz news corpus)
-into word-level labels — `S` (no mark), `C` (comma), `P` (sentence end; `Q`/`E` kept separate in the extended
-audit) — with document-level splits after near-duplicate grouping. Every model writes one prediction per test word,
-and the scorer rejects any prediction file whose word identities or gold labels differ from the manifest.
+The original news reader inferred a space as the CSV delimiter. We rebuilt the news pool and grouped splits after correcting the reader. The test still contains 1,250 articles, but its membership changed and its word count increased from 220,839 to 303,944. Wikipedia is unchanged. Read the [correction](CORRECTION.md) before comparing versions.
 
-## Released models
+Extract the dataset ZIP into an empty directory and run the following from the extracted directory with Python 3.12.
+
+```sh
+python3 verify_dataset.py --rebuild
+```
+
+This recreates duplicate groups and ordered splits and checks the written scores without model downloads. The archive uses [the corrected manifest](data/processed/r6/canonical_r6.json) for both sources. Main training uses 3,200 documents per source. The unweighted XLM-R specialists average 88.92% macro-F1 on news and 86.92% on Wikipedia across three seeds. Period labels include ambiguous dots. No new human annotation of the written test was performed.
+
+See the [dataset guide](dataset-v2/README.md), [checksums](dataset-v2/SHA256SUMS.txt) and [component licenses](dataset-v2/DATA_LICENSES.md). The legacy `canonical_v2.json` and reports below refer to release 1.0. Use the `r6_panel.py` runner in the new archive for version 2.0.
+
+## Historical checkpoints from version 1.0
 
 | Checkpoint | Training data | Hugging Face |
 |---|---|---|
@@ -18,15 +24,15 @@ and the scorer rejects any prediction file whose word identities or gold labels 
 | KG-Punct-XLMR-Wiki | 3,200 Wikipedia documents | <https://huggingface.co/kadirseker/kg-punct-xlmr-wiki> |
 | KG-Punct-XLMR-Mixed | 3,200 + 3,200 documents | <https://huggingface.co/kadirseker/kg-punct-xlmr-mixed> |
 
-These are standard `xlm-roberta-base` token-classification fine-tunes, the exact weights scored in the paper's main
-table. `model_cards/punctuate.py` restores punctuation with the benchmark's windowed inference:
+These are standard `xlm-roberta-base` token-classification fine-tunes, trained for the earlier benchmark.
+News and Mixed used the affected training pool. The Wiki model's transfer scores use the old news test. `model_cards/punctuate.py` restores punctuation with the benchmark's windowed inference:
 
 ```bash
 pip install torch transformers
 python model_cards/punctuate.py --model kadirseker/kg-punct-xlmr-mixed "бүгүн аба ырайы жылуу болот бирок кечинде жамгыр жаашы мүмкүн"
 ```
 
-## Repository contents
+## Version 1.0 reference material
 
 | Path | Contents |
 |---|---|
@@ -43,7 +49,9 @@ this repository; they are in the reproduction archive on Zenodo, <https://doi.or
 the repository root restores the full snapshot, which `paper/R3/reproducibility/verify_snapshot.py` checks file by
 file.
 
-## Setup and checks
+## Reproducing version 1.0 in a separate checkout
+
+Use the `v1.0` tag and the original archive in a separate directory for the commands below.
 
 ```bash
 python3.12 -m venv .venv
