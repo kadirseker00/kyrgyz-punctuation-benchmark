@@ -2,6 +2,8 @@
 
 ## Version 2.0 · corrected news data
 
+Cite the [version 2.0 archive on Zenodo](https://doi.org/10.5281/zenodo.25859576) for the corrected benchmark. The five release files are identical on GitHub and Zenodo.
+
 **Use [Kyrgyz_APR_2.0.zip](https://github.com/kadirseker00/kyrgyz-punctuation-benchmark/releases/download/v2.0/Kyrgyz_APR_2.0.zip) for new experiments.** The ZIP includes both processed text pools, ordered partitions, predictions, source attribution and verification tools. The automatically generated GitHub source archives omit the text pools.
 
 The original news reader inferred a space as the CSV delimiter. We rebuilt the news pool and grouped splits after correcting the reader. The test still contains 1,250 articles, but its membership changed and its word count increased from 220,839 to 303,944. Wikipedia is unchanged. Read the [correction](CORRECTION.md) before comparing versions.

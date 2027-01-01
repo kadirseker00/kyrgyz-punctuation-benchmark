@@ -125,6 +125,16 @@ directly comparable to it. Spontaneous, conversational and long-form speech were
             "The benchmark code, canonical split manifests and evaluation protocol accompany the paper's "
             "reproduction package.")
 
+    if train == "wikipedia_ky":
+        notice = ("This checkpoint was trained on Wikipedia only. The Wikipedia pool and split are unchanged. "
+                  "The news transfer scores below use the original news test, which was replaced after a CSV "
+                  "import error. Do not cite those scores as results on the corrected news test.")
+    else:
+        notice = ("This checkpoint was trained with version 1.0 news data affected by a CSV import error. "
+                  "The scores below describe the original benchmark. Version 2.0 rebuilds the news split, so "
+                  "this checkpoint may have seen articles in the new test during training. Do not use it as a "
+                  "held-out baseline for the corrected news test.")
+
     return f"""---
 language:
 - ky
@@ -149,8 +159,12 @@ model-index:
 
 # {name}
 
+> **Dataset correction · version 2.0**
+>
+> {notice} The weights are unchanged. See the [corrected dataset and release notes]({CODE_URL}/releases/tag/v2.0).
+
 {name} is `xlm-roberta-base` fully fine-tuned for **Kyrgyz automatic punctuation restoration** (APR)
-on {train_desc}. It is one of the checkpoints evaluated in *{TITLE}*. It is a standard XLM-R
+on {train_desc}. It was evaluated in the original version of *{TITLE}*. It is a standard XLM-R
 token-classification fine-tune — not a new architecture; the paper's contribution is the benchmark and
 the controlled evaluation.
 
@@ -185,7 +199,7 @@ Input is lowercased and any existing punctuation is discarded; output is lowerca
 restored). Each word is labelled from the logits of its first sub-token, in the window whose centre is
 closest to it (126 sub-tokens per window).
 
-## Evaluation
+## Evaluation on version 1.0
 
 Canonical v2 benchmark: document-level splits after near-duplicate grouping, shared test sets for all models,
 seed 42. Scores in %; macro averages over `S`/`C`/`P`.
